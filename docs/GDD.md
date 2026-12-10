@@ -729,3 +729,15 @@ Checklist:
 - [x] 9.4 Kontrol sentuh (joystick mengambang analog, geser/cubit kamera, Lompat, Lari, Endap, tombol aksi berikon + label, Meong, Pause), bantuan & latihan versi sentuh, banner tamu bisa diketuk, layar penuh + kunci lanskap, anjuran lanskap di potret, HUD/panel layar kecil, kualitas Otomatis mulai Rendah di HP; lapisan aksi input (`actionDown/actionPressed`)
 - [x] 9.5 Aksesibilitas (tab baru: kurangi getaran ×0,25, kurangi kilat & kedip — kilat Level 3 tanpa flicker ×0,35, tanpa kedip kebal/LED/denyut ikon, ukuran HUD Kecil/Normal/Besar, warna ramah buta warna biru↔oranye + bingkai "!") & rebind semua aksi keyboard (2 slot per aksi, tukar otomatis, Kembalikan bawaan; label tombol di bantuan/HUD/latihan ikut berubah)
 - [x] 9.6 GitHub Pages (`.nojekyll`, path relatif, diuji dari subfolder), favicon & meta, README (screenshot, link main, kontrol keyboard & sentuh, level, teknologi, kredit), CHANGELOG, versi 1.0.0, tag v1.0.0
+
+### Pemeliharaan (setelah v1.0.0) — jaring pengaman uji
+Uji otomatis disimpan di repo (`tests/`), deterministik (seed acak tetap), dijalankan `npm test` dan GitHub Actions. Bug yang ditemukan uji dicatat dan ditanyakan dulu sebelum diperbaiki.
+
+- [x] Kerangka uji: `tests/support/` (stub DOM & localStorage, resolver `three`, seed acak, konteks game lengkap, audio tiruan), runner `npm test` dengan ringkasan per kelompok, durasi, dan penanda kelompok paling lambat
+- [ ] Uji dibuat ulang per kelompok (acuan: GDD & denah): gerak & stamina, kenakalan & Chaos, pemilik (navigasi/LOS/rutinitas/kejar/KETAHUAN), kamera, peta & loop, alat stealth, sistem level & save, Latihan, Level 2–5 & Bonus, audio & mixer, kontrol/rebind/aksesibilitas
+- [ ] GitHub Actions `.github/workflows/test.yml` (push & pull request ke `main`) hijau
+- [x] CLAUDE.md: aturan uji
+
+**Diketahui gagal** (bug v1.0.0 yang ditemukan uji; ditandai `knownFail`, tampil di baris terpisah pada ringkasan `npm test`, menunggu keputusan):
+
+Belum ada.

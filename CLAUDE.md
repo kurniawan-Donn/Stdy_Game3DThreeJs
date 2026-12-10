@@ -6,6 +6,20 @@ Panduan untuk Claude (dan developer) yang bekerja di proyek ini.
 
 Game 3D berbasis browser memakai **Three.js r128** (`three@0.128.0`, ES module dari jsDelivr lewat importmap di `index.html`). Tanpa build tool dan tanpa aset eksternal. Semua model dibuat dari bentuk dasar, dan tekstur dibuat secara prosedural dengan Canvas.
 
+## Uji otomatis
+
+```bash
+npm install        # sekali: three@0.128.0 (devDependency, hanya untuk uji)
+npm test           # semua kelompok; ringkasan lolos/gagal/diketahui gagal + durasi
+npm test -- kamera # hanya kelompok yang namanya mengandung "kamera" (--verbose: semua keluaran)
+```
+
+- **Uji selalu disimpan di `tests/`, tidak pernah di folder sementara. Jalankan `npm test` sebelum commit.** GitHub Actions (`.github/workflows/test.yml`) menjalankan `npm test` di setiap push & pull request ke `main`.
+- Satu file `tests/<kelompok>.test.mjs` = satu kelompok, dijalankan di proses Node sendiri. Pakai `createGame()` dari `tests/support/harness.mjs` (konteks lengkap seperti `main.js`, langkah frame = `gameFrame`) dan `check / section / finish` dari `tests/support/check.mjs`. Akhiri file dengan `finish()`.
+- **Deterministik:** `Math.random` diganti generator ber-seed (`tests/support/random.mjs`); panggil `seed(n)` atau `g.play(level, { seedValue })` sebelum bagian yang peka acak. Robot diparkir otomatis (`g.play(..., { parkRobots: false })` untuk membiarkannya). Jangan menulis uji yang bergantung pada kebetulan atau waktu nyata.
+- Bug yang ditemukan uji **tidak diperbaiki diam-diam**: tandai dengan `knownFail(nama, kondisi, catatan)`, catat di GDD → Pemeliharaan → Diketahui gagal, lalu tanyakan dulu.
+- Stub DOM ada di `tests/support/dom.mjs` (`globalThis.__els[id]` untuk memeriksa elemen); audio tiruan mencatat bunyi (`g.heard('caught')`), teks melayang (`g.floated('chaos')`), dan efek layar (`g.fx`).
+
 ## Cara menjalankan
 
 ES modules tidak bisa dibuka lewat `file://`, jadi game harus dijalankan dari server lokal:
@@ -21,7 +35,9 @@ Alternatif: `python -m http.server 8000`. Three.js dimuat dari CDN, jadi butuh i
 ```
 index.html              Canvas, elemen UI (HUD, layar hasil, teks melayang), importmap Three.js
 css/style.css           Semua gaya UI
-package.json            Script "start" (npx serve)
+package.json            Script "start" (npx serve), "test" (uji headless), "balance"
+tests/                  Uji headless per kelompok (*.test.mjs) + support/ (stub DOM, seed acak, harness) + run.mjs (runner)
+.github/workflows/      test.yml: npm test di setiap push/PR ke main
 docs/GDD.md             Game Design Document + peta pengembangan (Fase 0–9)
 docs/denah.md           Denah rumah 14 × 10 m (ASCII + koordinat, loop, jalan pintas)
 js/
