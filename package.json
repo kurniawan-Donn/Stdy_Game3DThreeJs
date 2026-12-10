@@ -1,11 +1,12 @@
 {
-  "name": "coin-rush-3d",
-  "version": "0.1.0",
+  "name": "meong-mayhem",
+  "version": "1.0.0",
   "private": true,
-  "description": "Game 3D Three.js: kucing nakal di dalam rumah",
+  "description": "Meong Mayhem: game stealth-chaos 3D berbasis browser (Three.js) — jadi kucing nakal tanpa ketahuan pemilik",
   "scripts": {
     "start": "npx serve .",
     "balance": "node tools/balance.mjs"
   },
-  "type": "module"
+  "type": "module",
+  "homepage": "https://kurniawan-donn.github.io/Stdy_Game3DThreeJs/"
 }
