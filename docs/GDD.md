@@ -740,4 +740,6 @@ Uji otomatis disimpan di repo (`tests/`), deterministik (seed acak tetap), dijal
 
 **Diketahui gagal** (bug v1.0.0 yang ditemukan uji; ditandai `knownFail`, tampil di baris terpisah pada ringkasan `npm test`, menunggu keputusan):
 
-Belum ada.
+| # | Kelompok | Perilaku menurut GDD | Perilaku v1.0.0 | Status |
+|---|---|---|---|---|
+| 1 | stealth | §12: "Masuk kardus **di depan mata pemilik** … tidak menyelamatkan" | Status "ketahuan" kardus dicabut tiap frame selama pemilik **tidak mengejar** (`hideBox.js`, `updateHideBoxes`), jadi masuk kardus di depan pemilik yang baru curiga ("?") langsung aman dan meternya turun. Saat dikejar sudah sesuai GDD. | menunggu keputusan |
