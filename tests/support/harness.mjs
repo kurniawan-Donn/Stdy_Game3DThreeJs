@@ -248,6 +248,9 @@ export async function createGame({ level = 'senin-pagi', seedValue } = {}) {
     input: { keys: {}, pressed: {}, mouseDX: 0, mouseDY: 0, wheel: 0, pointerLocked: false, bindings: CONTROLS.DEFAULT, touch: null, requestLock() {} }
   };
   g.ctx = ctx;
+  // Catat semua event suara gameplay (untuk uji radius noise)
+  g.noises = [];
+  onNoise(ctx.noise, (ev) => g.noises.push({ ...ev }));
   onNoise(ctx.noise, (ev, c) => ownerHearNoise(c, ev));
   onNoise(ctx.noise, (ev, c) => guestHearNoise(c, ev));
   registerCatInteractions(ctx);
@@ -281,6 +284,7 @@ export async function createGame({ level = 'senin-pagi', seedValue } = {}) {
     sounds.length = 0;
     floats.length = 0;
     fx.length = 0;
+    g.noises.length = 0;
   };
   g.step = (dt = 1 / 60) => {
     frame(ctx, dt);
