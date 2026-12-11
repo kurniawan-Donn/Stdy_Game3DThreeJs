@@ -734,8 +734,8 @@ Checklist:
 Uji otomatis disimpan di repo (`tests/`), deterministik (seed acak tetap), dijalankan `npm test` dan GitHub Actions. Bug yang ditemukan uji dicatat dan ditanyakan dulu sebelum diperbaiki.
 
 - [x] Kerangka uji: `tests/support/` (stub DOM & localStorage, resolver `three`, seed acak, konteks game lengkap, audio tiruan), runner `npm test` dengan ringkasan per kelompok, durasi, dan penanda kelompok paling lambat
-- [ ] Uji dibuat ulang per kelompok (acuan: GDD & denah): gerak & stamina, kenakalan & Chaos, pemilik (navigasi/LOS/rutinitas/kejar/KETAHUAN), kamera, peta & loop, alat stealth, sistem level & save, Latihan, Level 2–5 & Bonus, audio & mixer, kontrol/rebind/aksesibilitas
-- [ ] GitHub Actions `.github/workflows/test.yml` (push & pull request ke `main`) hijau
+- [x] Uji dibuat ulang per kelompok (acuan: GDD & denah): 16 kelompok, **549 lolos + 2 diketahui gagal**, ±40 detik — kerangka, gerak, kenakalan, peta, kamera, pemilik, stealth, level-save, latihan, Level 2–5, Bonus, audio, kontrol. Deterministik: 3× berturut-turut menghasilkan keluaran identik (termasuk angka terukur).
+- [x] GitHub Actions `.github/workflows/test.yml` (push & pull request ke `main`) hijau
 - [x] CLAUDE.md: aturan uji
 
 **Diketahui gagal** (bug v1.0.0 yang ditemukan uji; ditandai `knownFail`, tampil di baris terpisah pada ringkasan `npm test`, menunggu keputusan):
