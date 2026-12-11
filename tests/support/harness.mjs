@@ -309,7 +309,8 @@ export async function createGame({ level = 'senin-pagi', seedValue } = {}) {
     cat.isGrounded = true;
     return cat;
   };
-  // Di luar rumah (pojok barat daya): tidak terlihat & tidak terdengar pemilik
+  // Pojok barat daya ruang tamu (−6,85; 4,85): jauh dari rutinitas pemilik. Bukan
+  // tempat sembunyi sungguhan: pemilik yang menghadap ke sana tetap bisa melihat.
   g.hide = () => g.park(-8.3, 0, 7.6);
   // Tahan aksi (nama aksi CONTROLS) lewat kode tombol pertamanya
   g.hold = (actions = {}) => {
