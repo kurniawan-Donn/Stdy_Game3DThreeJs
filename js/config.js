@@ -983,7 +983,7 @@ export const MISCHIEF = {
   cake: { CHAOS: 70, NOISE_RADIUS: 0.5 }, // mencuri kue dari piring tamu (Level 5)
   guestBag: { CHAOS: 45, NOISE_RADIUS: 0 }, // tidur di tas/jaket tamu (Level 5), senyap
   teacup: { CHAOS: 45, NOISE_RADIUS: 4 }, // menjatuhkan cangkir teh tamu (Level 5)
-  guestChair: { CHAOS: 20, NOISE_RADIUS: 0 }, // merebut kursi tamu saat ia di toilet (Level 5)
+  guestChair: { CHAOS: 20, NOISE_RADIUS: 0, NO_COMBO: true }, // merebut kursi tamu saat ia di toilet (Level 5), tanpa bonus combo
   knead: { CHAOS: 60, NOISE_RADIUS: 0.8 }, // menginjak-injak selimut di atas pemilik tidur (Level 4)
   alarmClock: { CHAOS: 40, NOISE_RADIUS: 5 }, // jam beker jatuh & berdering (Level 4)
   laundry: { CHAOS: 75, NOISE_RADIUS: 0.6 }, // mengacak tumpukan pakaian bersih (Bonus), kain

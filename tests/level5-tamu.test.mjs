@@ -2,7 +2,7 @@
 // pembuka & penutup, mengobrol di meja makan, ke dapur bersama, tamu ke
 // toilet, AI tamu ("Pus, pus!", mendekat, mengelus + camilan, menyerah,
 // mengadu, dipancing meong, tidak menangkap), 4 kenakalan tamu.
-import { check, knownFail, section, finish } from './support/check.mjs';
+import { check, section, finish } from './support/check.mjs';
 import { createGame } from './support/harness.mjs';
 import { MISCHIEF, SUSPICION as S, STAMINA } from '../js/config.js';
 import { LEVELS } from '../js/levels/index.js';
@@ -179,11 +179,7 @@ const chair = doItem('Rebut kursi tamu', {
 check('rebut kursi tamu saat ia di toilet: +20', chair.ok && chair.gained === 20, `${chair.gained}`);
 ctx.state.lastMischiefTime = ctx.time; // kenakalan lain baru saja terjadi
 const c1 = scoreMischief(ctx, 'guestChair', new THREE.Vector3(4.85, 0.45, 3.67));
-knownFail(
-  'merebut kursi tamu tanpa bonus combo (tetap 20)',
-  c1 === 20,
-  `GDD Level 5: "Merebut kursi tamu … 20 Chaos (tanpa combo)". MISCHIEF.guestChair tidak punya NO_COMBO, jadi dalam combo menjadi ${c1}.`
-);
+check('merebut kursi tamu tanpa bonus combo: tetap 20 (bug #2, diperbaiki v1.0.1)', c1 === 20 && MISCHIEF.guestChair.NO_COMBO === true, `${c1}`);
 // Tamu kembali: kursinya diduduki kucing
 guest.inToilet = false;
 guest.state = 'toSeat';

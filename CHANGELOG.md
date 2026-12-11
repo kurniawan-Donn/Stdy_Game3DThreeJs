@@ -2,6 +2,16 @@
 
 Semua perubahan penting pada Meong Mayhem. Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/), versi mengikuti [Semantic Versioning](https://semver.org/lang/id/).
 
+## [1.0.1] — 2026-12-11
+
+### Diperbaiki
+- **Kardus di depan pemilik yang curiga:** sesuai GDD §12, masuk kardus di depan mata pemilik tidak lagi menyelamatkan meskipun pemilik belum mengejar. Status "ketahuan" kardus kini bertahan selama pemilik curiga, menyelidiki, atau mengejar, dan hilang saat ia kembali ke rutinitas tanpa melihat kardus (sebelumnya langsung hilang jika pemilik tidak sedang mengejar).
+- **Merebut kursi tamu (Level 5):** selalu 20 Chaos tanpa bonus combo, sesuai GDD (sebelumnya bisa menjadi 30 dalam combo).
+- `npm run balance` memperhitungkan kenakalan tanpa combo (Chaos maksimum Level 5: 1013 → 1003; ★★★ 900 tetap tercapai).
+
+### Ditambahkan
+- Uji headless otomatis di `tests/` (16 kelompok, 552 uji, deterministik dengan seed acak tetap), `npm test` dengan ringkasan per kelompok & durasi, dan GitHub Actions di setiap push & pull request ke `main`.
+
 ## [1.0.0] — 2026-11-27
 
 Rilis pertama yang lengkap: tujuh level (Latihan, Level 1–5, Bonus), bisa dimainkan di PC dan HP lewat GitHub Pages.
@@ -49,4 +59,5 @@ Rilis pertama yang lengkap: tujuh level (Latihan, Level 1–5, Bonus), bisa dima
 ### Ditambahkan
 - Prototipe awal *Coin Rush 3D*, lalu dipecah menjadi ES modules sebagai dasar *Meong Mayhem*.
 
+[1.0.1]: https://github.com/kurniawan-Donn/Stdy_Game3DThreeJs/releases/tag/v1.0.1
 [1.0.0]: https://github.com/kurniawan-Donn/Stdy_Game3DThreeJs/releases/tag/v1.0.0

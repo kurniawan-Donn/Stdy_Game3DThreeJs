@@ -734,13 +734,13 @@ Checklist:
 Uji otomatis disimpan di repo (`tests/`), deterministik (seed acak tetap), dijalankan `npm test` dan GitHub Actions. Bug yang ditemukan uji dicatat dan ditanyakan dulu sebelum diperbaiki.
 
 - [x] Kerangka uji: `tests/support/` (stub DOM & localStorage, resolver `three`, seed acak, konteks game lengkap, audio tiruan), runner `npm test` dengan ringkasan per kelompok, durasi, dan penanda kelompok paling lambat
-- [x] Uji dibuat ulang per kelompok (acuan: GDD & denah): 16 kelompok, **549 lolos + 2 diketahui gagal**, ±40 detik — kerangka, gerak, kenakalan, peta, kamera, pemilik, stealth, level-save, latihan, Level 2–5, Bonus, audio, kontrol. Deterministik: 3× berturut-turut menghasilkan keluaran identik (termasuk angka terukur).
+- [x] Uji dibuat ulang per kelompok (acuan: GDD & denah): 16 kelompok, **552 lolos** (v1.0.1; sebelumnya 549 + 2 diketahui gagal), ±40 detik — kerangka, gerak, kenakalan, peta, kamera, pemilik, stealth, level-save, latihan, Level 2–5, Bonus, audio, kontrol. Deterministik: 3× berturut-turut menghasilkan keluaran identik (termasuk angka terukur).
 - [x] GitHub Actions `.github/workflows/test.yml` (push & pull request ke `main`) hijau
 - [x] CLAUDE.md: aturan uji
 
-**Diketahui gagal** (bug v1.0.0 yang ditemukan uji; ditandai `knownFail`, tampil di baris terpisah pada ringkasan `npm test`, menunggu keputusan):
+**Diketahui gagal** (bug v1.0.0 yang ditemukan uji; ditandai `knownFail`, tampil di baris terpisah pada ringkasan `npm test`, menunggu keputusan). Saat ini: **tidak ada** — keduanya diperbaiki di v1.0.1 dan kini diuji sebagai uji biasa:
 
 | # | Kelompok | Perilaku menurut GDD | Perilaku v1.0.0 | Status |
 |---|---|---|---|---|
-| 1 | stealth | §12: "Masuk kardus **di depan mata pemilik** … tidak menyelamatkan" | Status "ketahuan" kardus dicabut tiap frame selama pemilik **tidak mengejar** (`hideBox.js`, `updateHideBoxes`), jadi masuk kardus di depan pemilik yang baru curiga ("?") langsung aman dan meternya turun. Saat dikejar sudah sesuai GDD. | menunggu keputusan |
-| 2 | level5-tamu | Level 5: "Merebut kursi tamu … **20 Chaos (tanpa combo)**" | `MISCHIEF.guestChair` tidak punya `NO_COMBO`, jadi dalam rangkaian combo nilainya menjadi 30. | menunggu keputusan |
+| 1 | stealth | §12: "Masuk kardus **di depan mata pemilik** … tidak menyelamatkan" | Status "ketahuan" kardus dicabut tiap frame selama pemilik **tidak mengejar** (`hideBox.js`, `updateHideBoxes`), jadi masuk kardus di depan pemilik yang baru curiga ("?") langsung aman dan meternya turun. Saat dikejar sudah sesuai GDD. | **diperbaiki v1.0.1**: status ketahuan bertahan selama pemilik curiga/menyelidiki/mengejar, hilang saat ia kembali ke rutinitas tanpa melihat kardus |
+| 2 | level5-tamu | Level 5: "Merebut kursi tamu … **20 Chaos (tanpa combo)**" | `MISCHIEF.guestChair` tidak punya `NO_COMBO`, jadi dalam rangkaian combo nilainya menjadi 30. | **diperbaiki v1.0.1**: `NO_COMBO` |

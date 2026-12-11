@@ -277,9 +277,11 @@ export function updateHideBoxes(ctx) {
       box.mesh.position.set(cat.mesh.position.x, 0, cat.mesh.position.z);
       box.mesh.rotation.y = cat.yaw;
       setColliderAt(box, cat.mesh.position.x, cat.mesh.position.z, false);
-      // "Terbongkar" berakhir saat pemilik berhenti mengejar
+      // "Terbongkar" (pemilik melihat kucing masuk, GDD §12) bertahan selama
+      // pemilik masih curiga/menyelidiki/mengejar; berakhir saat ia kembali ke
+      // rutinitas dan tidak lagi melihat kardus (atau pergi dari ruangan)
       const o = ctx.owner;
-      if (box.compromised && o && o.state !== 'chase' && o.state !== 'capture') box.compromised = false;
+      if (box.compromised && o && (o.away || o.asleep || (o.state === 'routine' && !o.seen))) box.compromised = false;
     } else if (box.tossed && box.body && box.body.sleeping) {
       // Kardus yang dilempar sudah diam: tegakkan & jadikan collider lagi
       box.tossed = false;

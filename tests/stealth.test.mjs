@@ -1,7 +1,7 @@
 // Kelompok "stealth": alat sembunyi & hal lucu (GDD §5, §11, §12):
 // kardus, ikon mata HUD, robot vacuum (menumpang, menyingkir, tidak
 // melukai), bola benang, catnip/zoomies, tidur di sinar matahari, loaf.
-import { check, knownFail, section, finish } from './support/check.mjs';
+import { check, section, finish } from './support/check.mjs';
 import { createGame } from './support/harness.mjs';
 import { HIDE_BOX, RIDE, YARN, CATNIP, SUN_ZONES, SUN_NAP, IDLE, STAMINA, SUSPICION as S, PLAYER, VACUUM } from '../js/config.js';
 import { enterBox } from '../js/entities/hideBox.js';
@@ -91,11 +91,23 @@ g.run(4, () => ctx.capture.active);
 check('pemilik tetap mengejar & menangkap, kardus diangkat & dilempar', ctx.capture.active && !cat.inBox && box2().tossed);
 enterInView('curious');
 g.run(3);
-knownFail(
-  'pemilik curiga (belum mengejar) melihat kucing masuk kardus → tidak selamat',
-  ctx.capture.active || o.state === 'chase' || (!!cat.inBox && cat.inBox.compromised),
-  'GDD §12: "Masuk kardus di depan mata pemilik … tidak menyelamatkan". Kode (hideBox.js) mencabut status ketahuan setiap pemilik tidak sedang mengejar, jadi saat pemilik baru "?" kardus langsung aman dan meter turun.'
+check(
+  'pemilik curiga (belum mengejar) melihat kucing masuk kardus → tidak selamat (bug #1, diperbaiki v1.0.1)',
+  ctx.capture.active || o.state === 'chase' || (!!cat.inBox && cat.inBox.compromised)
 );
+// …tetapi kardus kembali aman setelah pemilik kembali ke rutinitas tanpa melihatnya
+g.run(10, () => ctx.capture.active);
+check('setelah ketahuan & tertangkap, kardus berikutnya kembali aman (status ketahuan tidak menempel)', (() => {
+  g.run(6, () => !ctx.capture.active);
+  g.play('senin-pagi');
+  o.away = true;
+  const b = ctx.hideBoxes[0];
+  g.park(b.mesh.position.x, 0, b.mesh.position.z + 0.45);
+  g.step();
+  g.press('interact');
+  o.away = false;
+  return !!cat.inBox && !cat.inBox.compromised && hideStatus(ctx).hidden;
+})());
 
 section('ikon mata HUD (GDD §12)');
 g.play('senin-pagi');

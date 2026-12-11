@@ -53,9 +53,12 @@ function analyse(level) {
   const base = types.reduce((s, t) => s + MISCHIEF[t].CHAOS, 0);
   const extras = extrasFor(level, types);
   const extraMax = extras.reduce((s, e) => s + e.max * (e.combo ? COMBO.MULTIPLIER : 1), 0);
-  // Maksimum: semua objek, semua kecuali yang pertama kena combo
-  const first = types.length ? Math.min(...types.map((t) => MISCHIEF[t].CHAOS)) : 0;
-  const max = Math.round((base - first) * COMBO.MULTIPLIER + first + extraMax);
+  // Maksimum: semua objek, semua kecuali yang pertama kena combo (kecuali NO_COMBO)
+  const comboable = types.filter((t) => !MISCHIEF[t].NO_COMBO);
+  const fixed = base - comboable.reduce((s, t) => s + MISCHIEF[t].CHAOS, 0);
+  const comboBase = base - fixed;
+  const first = comboable.length ? Math.min(...comboable.map((t) => MISCHIEF[t].CHAOS)) : 0;
+  const max = Math.round((comboBase - first) * COMBO.MULTIPLIER + first + fixed + extraMax);
   const bell = CUSTOMIZATION.BELL.CHAOS_MULT;
   const est = {};
   for (const [name, p] of Object.entries(PROFILES)) {

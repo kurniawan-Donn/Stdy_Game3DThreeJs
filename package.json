@@ -1,6 +1,6 @@
 {
   "name": "meong-mayhem",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "Meong Mayhem: game stealth-chaos 3D berbasis browser (Three.js) — jadi kucing nakal tanpa ketahuan pemilik",
   "scripts": {
