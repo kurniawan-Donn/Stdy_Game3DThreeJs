@@ -743,3 +743,4 @@ Uji otomatis disimpan di repo (`tests/`), deterministik (seed acak tetap), dijal
 | # | Kelompok | Perilaku menurut GDD | Perilaku v1.0.0 | Status |
 |---|---|---|---|---|
 | 1 | stealth | §12: "Masuk kardus **di depan mata pemilik** … tidak menyelamatkan" | Status "ketahuan" kardus dicabut tiap frame selama pemilik **tidak mengejar** (`hideBox.js`, `updateHideBoxes`), jadi masuk kardus di depan pemilik yang baru curiga ("?") langsung aman dan meternya turun. Saat dikejar sudah sesuai GDD. | menunggu keputusan |
+| 2 | level5-tamu | Level 5: "Merebut kursi tamu … **20 Chaos (tanpa combo)**" | `MISCHIEF.guestChair` tidak punya `NO_COMBO`, jadi dalam rangkaian combo nilainya menjadi 30. | menunggu keputusan |

@@ -264,9 +264,10 @@ export async function createGame({ level = 'senin-pagi', seedValue } = {}) {
     return i;
   };
   // Muat level (seperti playLevel tanpa layar): flow 'playing', log dikosongkan.
-  // Robot diparkir di pojok ruang tamu kecuali parkRobots: false.
+  // Robot diparkir (dikeluarkan sementara) kecuali parkRobots: false.
   g.play = (keyOrIndex, { parkRobots = true, seedValue: s } = {}) => {
     if (s !== undefined) seed(s);
+    g.unparkRobots(); // kembalikan dulu agar dibersihkan game seperti biasa
     loadLevel(ctx, g.levelIndex(keyOrIndex));
     ctx.flow.state = 'playing';
     if (parkRobots) g.parkRobots();
@@ -274,11 +275,22 @@ export async function createGame({ level = 'senin-pagi', seedValue } = {}) {
     g.results = null;
     return ctx;
   };
-  g.parkRobots = (x = -6.0, z = 4.3) => {
+  // Robot diparkir = dikeluarkan sementara dari dunia (tidak bergerak, tidak
+  // menyedot, tidak menghalangi). Dikembalikan otomatis sebelum level dimuat.
+  g.parked = [];
+  g.parkRobots = () => {
     for (const r of ctx.obstacles) {
-      r.mesh.position.set(x, 0, z);
-      if ('speed' in r) r.speed = 0;
+      r.mesh.visible = false;
+      g.parked.push(r);
     }
+    ctx.obstacles.length = 0;
+  };
+  g.unparkRobots = () => {
+    for (const r of g.parked) {
+      r.mesh.visible = true;
+      ctx.obstacles.push(r);
+    }
+    g.parked.length = 0;
   };
   g.clearLogs = () => {
     sounds.length = 0;

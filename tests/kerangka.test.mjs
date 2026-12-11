@@ -22,7 +22,7 @@ const g = await createGame({ seedValue: 1 });
 const ctx = g.ctx;
 check('Level 1 dimuat, flow = playing', ctx.state.levelIndex === g.levelIndex('senin-pagi') && ctx.flow.state === 'playing');
 check('7 level terdaftar (Latihan di luar urutan)', LEVELS.length === 6 && g.levelIndex('latihan') === -1);
-check('dunia lengkap: collider, navigasi, kenakalan, robot', ctx.colliders.length > 30 && ctx.nav && ctx.mischief.instances.length === 14 && ctx.obstacles.length >= 1);
+check('dunia lengkap: collider, navigasi, kenakalan, robot', ctx.colliders.length > 30 && ctx.nav && ctx.mischief.instances.length === 14 && ctx.obstacles.length === 0 && g.parked.length >= 1); // robot diparkir harness
 const t0 = ctx.state.timeLeft;
 g.run(1);
 check('satu detik permainan: timer berkurang 1 detik', Math.abs(t0 - ctx.state.timeLeft - 1) < 0.02, `${(t0 - ctx.state.timeLeft).toFixed(3)}`);
